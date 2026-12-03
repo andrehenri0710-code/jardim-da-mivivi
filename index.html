@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Jardim da MiVivi 🌸</title>
+  
+  <!-- PWA & Mobile Web App meta tags -->
+  <meta name="theme-color" content="#0d0f1f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  
+  <!-- Fontes: Cormorant Garamond em itálico e fallback Georgia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Container principal mantendo proporção mobile-first e safe areas -->
+  <main class="app-viewport" id="app">
+    
+    <!-- Barra Superior Direita Unificada (Layout Flex Responsivo: Controles do Jardim + Acessibilidade A-/A/A+) -->
+    <div class="barra-topo-direita" id="barra-topo-direita">
+      <div class="controles-topo-container" id="controles-jardim-topo">
+        <button id="btn-modo-contemplativo" class="btn-icone-foto btn-icone-luar" type="button" aria-label="Ativar modo contemplativo" aria-pressed="false" title="Modo contemplativo (tecla M)">🌙</button>
+        <button id="btn-salvar-jardim" class="btn-icone-foto" type="button" aria-label="Salvar foto do jardim">📷 foto</button>
+      </div>
+      <aside class="barra-acessibilidade-global" aria-label="Acessibilidade Visual">
+        <span class="icone-acessibilidade" aria-hidden="true">👁️</span>
+        <button id="btn-fonte-menor" class="btn-ajuste-fonte" type="button" aria-label="Diminuir tamanho da letra" title="Diminuir texto">A-</button>
+        <button id="btn-fonte-padrao" class="btn-ajuste-fonte ajuste-ativo" type="button" aria-label="Tamanho normal da letra" title="Tamanho padrão">A</button>
+        <button id="btn-fonte-maior" class="btn-ajuste-fonte" type="button" aria-label="Aumentar tamanho da letra" title="Aumentar texto">A+</button>
+      </aside>
+    </div>
+
+    <!-- Botão discreto para restaurar controles durante o Modo Contemplativo -->
+    <button id="btn-sair-contemplativo" class="btn-sair-contemplativo mini-card-oculto" type="button" aria-label="Sair do modo contemplativo e mostrar controles">
+      ✨ mostrar controles
+    </button>
+
+    <!-- ETAPA 1: TELA 1 — PORTÃO + 2FA ROMÂNTICO -->
+    <section id="tela-portao" class="tela tela-ativa" aria-label="Portão de Entrada">
+      <div class="conteudo-tela portao-conteudo">
+        <div class="mascote-container">
+          <img id="img-mascote" src="assets/img/icone-neutro.gif" alt="Ícone do mascote do jardim" width="112" height="112">
+        </div>
+
+        <!-- 2FA Romântico — Protocolo de Segurança -->
+        <div id="container-2fa" class="container-2fa" role="region" aria-label="Verificação de Identidade">
+          <span class="badge-2fa">🔒 Protocolo de Segurança 2FA</span>
+
+          <!-- Aba 1: Primeiro Nome -->
+          <div id="passo-2fa-1" class="passo-2fa">
+            <h1 class="titulo-portao">Identifique-se:</h1>
+            <p class="subtitulo-2fa">Apenas uma pessoa tem autorização para abrir este lugar.</p>
+            <div class="campo-2fa">
+              <input id="input-2fa-nome" class="input-2fa" type="text" placeholder="Digite seu primeiro nome..." autocomplete="off" aria-label="Digite seu nome">
+              <button id="btn-2fa-nome" class="btn btn-primario" type="button">Confirmar</button>
+            </div>
+            <p id="msg-erro-2fa-1" class="msg-feedback-2fa mini-card-oculto" aria-live="polite"></p>
+            <button id="btn-proximo-passo-1" class="btn btn-secundario btn-avanco-calmo mini-card-oculto" type="button">
+              Prosseguir para o sobrenome →
+            </button>
+          </div>
+
+          <!-- Aba 2: Sobrenome Oficial -->
+          <div id="passo-2fa-sobrenome" class="passo-2fa mini-card-oculto">
+            <h2 class="titulo-portao">Confirme seu sobrenome:</h2>
+            <p class="subtitulo-2fa">Como você é oficialmente registrada no meu coração?</p>
+            <div class="campo-2fa">
+              <input id="input-2fa-sobrenome" class="input-2fa" type="text" placeholder="Digite seu sobrenome..." autocomplete="off" aria-label="Digite seu sobrenome">
+              <button id="btn-2fa-sobrenome" class="btn btn-primario" type="button">Confirmar</button>
+            </div>
+            <p id="msg-erro-2fa-sobrenome" class="msg-feedback-2fa mini-card-oculto" aria-live="polite"></p>
+            <button id="btn-proximo-passo-2" class="btn btn-secundario btn-avanco-calmo mini-card-oculto" type="button">
+              Ir para a pergunta secreta →
+            </button>
+          </div>
+
+          <!-- Aba 3: Pergunta Secreta dos Apelidos (Calculado para induzir ao erro) -->
+          <div id="passo-2fa-2" class="passo-2fa mini-card-oculto">
+            <h2 class="titulo-portao">Pergunta de Segurança</h2>
+            <p id="subtitulo-2fa-pergunta" class="subtitulo-2fa">Qual é o apelido que você usa para me provocar e que eu finjo que não gosto, mas adoro?</p>
+            
+            <div id="container-opcoes-2fa" class="opcoes-2fa" role="group" aria-label="Opções de apelido">
+              <!-- Renderizado dinamicamente pelo JS: Rodada 1 sem Momozinho (indução ao erro); Rodada 2 com Momozinho Dourado -->
+            </div>
+            
+            <p id="msg-erro-2fa-2" class="msg-feedback-2fa mini-card-oculto" aria-live="polite"></p>
+          </div>
+
+          <!-- Aba 4: Sucesso / Acesso VIP Concedido -->
+          <div id="passo-2fa-sucesso" class="passo-2fa mini-card-oculto">
+            <span class="selo-2fa-aprovado">✨ ACESSO VIP AUTORIZADO</span>
+            <p class="texto-2fa-sucesso">Credencial <strong class="destaque-momozinho">"Momozinho"</strong> reconhecida com sucesso. Acesso irrestrito concedido ao coração do André.</p>
+            <button id="btn-prosseguir-apresentacao" class="btn btn-primario btn-prosseguir-apresentacao" type="button">
+              Entrar na apresentação 🌸
+            </button>
+            <p class="dica-prosseguir-calma">Leia com calma e toque no botão quando quiser entrar</p>
+          </div>
+        </div>
+        
+        <!-- Bloco Principal do Portão (liberado após o 2FA) -->
+        <div id="bloco-portao-autorizado" class="bloco-portao-autorizado mini-card-oculto">
+          <p id="subtitulo-portao-visita" class="subtitulo-visita mini-card-oculto"></p>
+          <h2 class="titulo-portao">Ir para a apresentação?</h2>
+          
+          <div class="botoes-portao" id="botoes-portao-principais">
+            <button id="btn-portao-sim" class="btn btn-primario" type="button">Sim</button>
+            <button id="btn-portao-nao" class="btn btn-secundario" type="button">Não</button>
+          </div>
+
+          <button id="btn-atalho-jardim" class="btn btn-fantasma btn-atalho-visita mini-card-oculto" type="button">ir direto para o jardim</button>
+
+          <!-- Mini Card Dialog para o Não -->
+          <div id="card-aviso-nao" class="mini-card mini-card-oculto" role="dialog" aria-modal="false" aria-labelledby="texto-aviso-nao">
+            <p id="texto-aviso-nao" class="texto-card">Eu fiz pensando em você, meu anjo, tem certeza que não quer ver a apresentação?</p>
+            <div class="botoes-card" id="botoes-card-estado1">
+              <button id="btn-card-quero-ver" class="btn btn-primario" type="button">Quero ver</button>
+              <button id="btn-card-ainda-nao" class="btn btn-secundario" type="button">Ainda não</button>
+            </div>
+            <div class="botoes-card mini-card-oculto" id="botoes-card-estado2">
+              <button id="btn-card-vamos-ver" class="btn btn-primario" type="button">Vamos ver</button>
+              <button id="btn-card-voltar" class="btn btn-fantasma" type="button">Voltar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 2: TELA 2 — INICIAR + MAKING-OF -->
+    <section id="tela-intro" class="tela" aria-label="Apresentação e início" inert aria-hidden="true">
+      <div class="ceu-estrelado" aria-hidden="true"></div>
+
+      <div class="conteudo-tela intro-conteudo">
+        <!-- Bloco inicial: título e botão Começar -->
+        <div id="bloco-intro-inicial">
+          <p class="subtitulo-intro">Para a MiVivi</p>
+          <h2 class="titulo-intro">Jardim da MiVivi</h2>
+          <p id="clima-dedicatoria" class="clima-dedicatoria mini-card-oculto"></p>
+          <button id="btn-comecar" class="btn btn-primario btn-grande" type="button">Começar</button>
+        </div>
+        
+        <!-- Bloco das frases de making-of (uma por vez, no topo) -->
+        <div id="bloco-frases-makingof" class="bloco-frases mini-card-oculto" aria-live="polite">
+          <p id="frase-makingof" class="frase-poetica"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 3: TELA 3 — ESCOLHA UMA SEMENTE -->
+    <section id="tela-semente" class="tela" aria-label="Escolha uma semente" inert aria-hidden="true">
+      <div class="ceu-estrelado" aria-hidden="true"></div>
+      <div class="conteudo-tela semente-conteudo">
+        <h2 class="titulo-secao">Escolha uma semente</h2>
+        <p class="subtitulo-secao">Cada uma traz seu próprio jeito de florir</p>
+        
+        <div class="grade-sementes" role="group" aria-label="Opções de semente">
+          <button type="button" class="card-semente" data-semente="risada">
+            <span class="icone-semente" aria-hidden="true">✨</span>
+            <span class="nome-semente">Risada</span>
+            <span class="desc-semente">Cores solares e pétalas vibrantes</span>
+          </button>
+          
+          <button type="button" class="card-semente" data-semente="cafe">
+            <span class="icone-semente" aria-hidden="true">☕</span>
+            <span class="nome-semente">Café</span>
+            <span class="desc-semente">Tons calorosos e pétalas aveludadas</span>
+          </button>
+          
+          <button type="button" class="card-semente" data-semente="abraco">
+            <span class="icone-semente" aria-hidden="true">🌸</span>
+            <span class="nome-semente">Abraço</span>
+            <span class="desc-semente">Nuances suaves e pétalas delicadas</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 3: TELA 4 — PRIMEIRO CONTATO -->
+    <section id="tela-contato" class="tela" aria-label="Primeiro contato" inert aria-hidden="true">
+      <div class="ceu-estrelado" aria-hidden="true"></div>
+      <canvas id="canvas-contato" class="canvas-contato" aria-hidden="true"></canvas>
+      <img id="img-contato-presenca" class="contato-presenca" src="assets/img/icone-feliz.gif" alt="" aria-hidden="true" onerror="this.src='assets/img/icone-neutro.gif'">
+      <div class="conteudo-tela contato-conteudo">
+        <p class="texto-contato">Segure o dedo na tela.<br>Vai ser o nosso primeiro contato.</p>
+        <p id="subtexto-contato" class="subtexto-contato">Como se estivesse segurando a minha mão.</p>
+        
+        <div class="area-anel-contato" id="area-toque-contato" role="button" tabindex="0" aria-label="Segure para conectar">
+          <div class="luz-rosa-pulso" id="luz-pulso"></div>
+          
+          <!-- Anel SVG com progresso suave -->
+          <svg class="svg-anel" viewBox="0 0 160 160" width="160" height="160" aria-hidden="true">
+            <circle class="anel-trilho" cx="80" cy="80" r="70" />
+            <circle class="anel-progresso" id="circulo-progresso" cx="80" cy="80" r="70" />
+          </svg>
+          
+          <div class="centro-contato" aria-hidden="true">
+            <span class="ponto-toque"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAPA 3 & 4: TELA 5 — JARDIM EM CANVAS -->
+    <section id="tela-jardim" class="tela tela-jardim-viewport" aria-label="Jardim da MiVivi" inert aria-hidden="true">
+      <!-- Áudio da canção -->
+      <audio id="player-musica" src="assets/audio/musica.mp3" preload="auto" playsinline></audio>
+
+      <!-- Linha fina de progresso da música no topo -->
+      <div class="linha-progresso-container" aria-hidden="true">
+        <div id="linha-progresso-musica" class="linha-progresso-musica"></div>
+      </div>
+
+      <!-- Região viva dedicada para anúncios de interações no jardim (constelações, vaga-lumes, modo luar) -->
+      <span id="status-interacao-jardim" class="sr-only" aria-live="polite"></span>
+
+      <!-- Player de Legendas Estilo Spotify (Trilha vertical contínua com rolagem GPU e tradução ES/PT pareada) -->
+      <div id="container-letras-spotify" class="spotify-lyrics-container" aria-live="polite">
+        <div id="spotify-lyrics-viewport" class="spotify-lyrics-viewport" data-estado="instrumental">
+          <div id="indicador-instrumental-spotify" class="indicador-instrumental-spotify" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <ol id="trilha-legendas-spotify" class="spotify-lyrics-track" aria-label="Legendas sincronizadas da música"></ol>
+        </div>
+
+        <!-- Espelho semântico acessível preservando compatibilidade com leitores de tela e contratos de ID -->
+        <div class="sr-only" aria-hidden="true">
+          <div id="linha-letra-anterior">
+            <p id="texto-espanhol-anterior"></p>
+            <p id="texto-traducao-anterior"></p>
+          </div>
+          <div id="linha-letra-atual">
+            <p id="texto-espanhol-atual"></p>
+            <p id="texto-traducao-atual"></p>
+          </div>
+          <div id="linha-letra-proxima">
+            <p id="texto-espanhol-proxima"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avisos de Reprodução de Áudio (Autoplay bloqueado ou falha de arquivo) -->
+      <div id="aviso-audio-bloqueado" class="aviso-audio-banner mini-card-oculto" role="alert">
+        <button id="btn-desbloquear-audio" class="btn btn-primario" type="button">Toque para ouvir</button>
+      </div>
+      
+      <div id="aviso-audio-erro" class="aviso-audio-banner mini-card-oculto" role="alert">
+        <p class="texto-aviso-audio">Não consegui carregar a música. Toque para tentar de novo; o jardim continua sem som.</p>
+        <button id="btn-retentar-audio" class="btn btn-secundario" type="button">Tentar de novo</button>
+      </div>
+
+      <!-- Painel do Modo ?sync para o André marcar os tempos das linhas -->
+      <div id="painel-sync" class="painel-sync mini-card-oculto" role="region" aria-label="Sincronizador de legendas">
+        <div class="card-sync">
+          <p id="texto-sync-prompt" class="texto-sync-prompt">Modo de Sincronização</p>
+          <button id="btn-marcar-sync" class="btn btn-primario" type="button">Marcar tempo desta linha</button>
+          <div id="caixa-resultado-sync" class="mini-card-oculto">
+            <p class="titulo-resultado-sync">Array pronto para copiar:</p>
+            <textarea id="textarea-sync-resultado" class="textarea-sync" readonly rows="5"></textarea>
+            <button id="btn-copiar-sync" class="btn btn-secundario" type="button">Copiar tempos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botão de Ajuda discreto (?) -->
+      <button id="btn-ajuda" class="btn-ajuda" type="button" aria-label="Ajuda e como interagir">?</button>
+
+      <!-- Ponte poética durante os primeiros 20s instrumentais -->
+      <p id="abertura-instrumental" class="abertura-instrumental mini-card-oculto" aria-live="polite"></p>
+
+      <!-- Dica sutil de micro-onboarding que some após o primeiro toque -->
+      <p id="dica-jardim-inicial" class="dica-jardim-inicial mini-card-oculto" aria-hidden="true">Toque no chão para semear, ou no céu para acender estrelas.</p>
+
+      <!-- Modal de Ajuda com tom carinhoso -->
+      <div id="modal-ajuda" class="modal-bilhete mini-card-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-ajuda">
+        <div class="modal-bilhete-conteudo modal-ajuda-conteudo">
+          <span class="icone-carta-mini" aria-hidden="true">🌱</span>
+          <h3 id="titulo-ajuda" class="titulo-ajuda">Como cuidar deste jardim</h3>
+          <p class="texto-ajuda">Toque no chão para plantar flores únicas e deslize o dedo para fazer brisa.</p>
+          <p class="texto-ajuda">Toque no céu escuro para acender e conectar estrelas em constelações.</p>
+          <p class="texto-ajuda">Flores brilhantes guardam cartas e o vaga-lume dourado traz bilhetes suaves.</p>
+          <p class="texto-ajuda">Use 🌙 para o modo contemplativo, 📷 foto para salvar uma Polaroid e 🔊 para ajustar música e efeitos.</p>
+          <button id="btn-fechar-ajuda" class="btn btn-primario" type="button">Entendi</button>
+        </div>
+      </div>
+
+      <!-- Controle Independente de Música e Efeitos Sonoros (canto inferior esquerdo, sem colisão no topo) -->
+      <div class="controle-audio-flutuante" id="controle-audio-flutuante">
+        <button id="btn-painel-audio" class="btn-audio-bolha" type="button" aria-label="Controles de música e efeitos sonoros" aria-expanded="false" aria-controls="popover-audio" title="Música e efeitos sonoros">🔊</button>
+        <div id="popover-audio" class="popover-audio mini-card-oculto" role="region" aria-label="Preferências de som">
+          <button id="btn-audio-musica" class="btn-audio-item" type="button" aria-pressed="true">🎵 Música: ligada</button>
+          <button id="btn-audio-sfx" class="btn-audio-item" type="button" aria-pressed="true">✨ Efeitos: ligados</button>
+          <button id="btn-audio-silenciar-tudo" class="btn-audio-item btn-audio-silencio" type="button">🔇 Silenciar tudo</button>
+        </div>
+      </div>
+
+      <!-- Botão discreto para voltar à despedida quando ela escolhe continuar explorando o jardim -->
+      <button id="btn-reabrir-despedida" class="btn-reabrir-despedida mini-card-oculto" type="button" aria-label="Voltar para a despedida e carta de recordação">
+        💌 abrir despedida
+      </button>
+
+      <!-- Container Final (Despedida acolhedora, carta de recordação e recado 100% opcional) -->
+      <div id="container-final" class="container-final mini-card-oculto" aria-live="polite">
+        <p id="frase-semente-final" class="frase-semente-final"></p>
+        <div id="bloco-pedido-cafe" class="bloco-pedido-cafe mini-card-oculto">
+          <div class="mascote-cafe-wrapper" id="trigger-easter-egg-cafe" aria-hidden="true">
+            <img id="img-mascote-cafe" src="assets/img/icone-cafe.gif" alt="Mascote com café" width="68" height="68">
+            <span class="xicara-flutuante">☕</span>
+          </div>
+          <p id="contador-flores-final" class="contador-flores-final"></p>
+          <p class="ps-final">P.S.: Esse jardim nunca murcha.</p>
+          
+          <h2 class="pergunta-cafe">MiVivi, quando der vontade de um café...</h2>
+          <p class="declaracao-cafe">Sem roteiro pronto nem pressa: só um convite aberto e tranquilo para a gente sentar, conversar sobre qualquer assunto bom e aproveitar o momento com calma — totalmente no seu tempo.</p>
+
+          <!-- Ações acolhedoras imediatas: abrir a carta ou continuar explorando sem precisar responder -->
+          <div class="acoes-despedida-primarias">
+            <button id="btn-carta-recordacao" class="btn btn-primario" type="button">Abrir carta de recordação 💌</button>
+            <button id="btn-continuar-explorando" class="btn btn-secundario" type="button">Continuar explorando o jardim 🌸</button>
+          </div>
+
+          <!-- Seção de Recado 100% Opcional com Pré-visualização Editável -->
+          <div class="cartinha-feedback-container" role="region" aria-label="Recado opcional da MiVivi">
+            <div class="cabecalho-cartinha">
+              <span class="icone-cartinha-feedback" aria-hidden="true">💌</span>
+              <h3 class="titulo-cartinha">Deixar um recado (opcional)</h3>
+            </div>
+            <p class="subtitulo-cartinha">Se quiser responder agora, escreva livremente com as suas palavras. Nada é enviado automaticamente — você revisa e edita a mensagem antes, ou pode simplesmente continuar curtindo o jardim.</p>
+            
+            <textarea id="texto-cartinha-vitoria" class="textarea-cartinha" rows="3" placeholder="Escreva o que quiser, só se tiver vontade..." aria-label="Seu recado opcional com as próprias palavras"></textarea>
+
+            <div class="previa-wa-bloco" id="bloco-previa-wa">
+              <label for="preview-mensagem-wa" class="label-previa-wa">Pré-visualização editável da mensagem (WhatsApp opcional):</label>
+              <textarea id="preview-mensagem-wa" class="textarea-cartinha textarea-previa-wa" rows="4" placeholder="Sua mensagem aparecerá aqui para você revisar ou editar antes de abrir no WhatsApp..." aria-label="Pré-visualização editável da mensagem para WhatsApp"></textarea>
+            </div>
+
+            <button id="btn-enviar-cartinha-wa" class="btn btn-secundario btn-enviar-cartinha" type="button">
+              Abrir mensagem no WhatsApp (opcional) 💌
+            </button>
+            <p id="feedback-envio-cartinha" class="feedback-envio-cartinha mini-card-oculto" aria-live="polite"></p>
+          </div>
+
+          <!-- Flor com o sentimento da visitante -->
+          <form id="form-flor-laura" class="form-flor-laura" aria-label="Plantar uma flor com o seu sentimento">
+            <input id="input-flor-laura" class="input-flor-laura" type="text" maxlength="70" placeholder="Plante um sentimento seu no jardim..." aria-label="Escreva um sentimento">
+            <button id="btn-plantar-laura" class="btn btn-secundario btn-plantar-laura" type="submit">Plantar</button>
+          </form>
+          <p id="feedback-flor-laura" class="feedback-flor-laura mini-card-oculto"></p>
+
+          <div class="botoes-finais">
+            <button id="btn-ouvir-de-novo" class="btn btn-secundario" type="button">Ouvir de novo</button>
+            <button id="btn-ler-cartas-final" class="btn btn-fantasma" type="button">Ler nossas cartas</button>
+            <button id="btn-salvar-jardim-final" class="btn btn-fantasma" type="button">Salvar Polaroid</button>
+          </div>
+
+          <!-- Ações locais de memória do jardim (Exportar / Importar JSON sem dados pessoais) -->
+          <div class="memoria-acoes-container" role="region" aria-label="Guardar ou restaurar progresso do jardim">
+            <button id="btn-exportar-memoria" class="btn btn-fantasma btn-memoria-mini" type="button">Exportar progresso (JSON)</button>
+            <button id="btn-importar-memoria" class="btn btn-fantasma btn-memoria-mini" type="button">Importar progresso</button>
+            <input id="input-importar-memoria" class="sr-only" type="file" accept="application/json,.json" aria-label="Selecionar arquivo JSON de progresso do jardim">
+          </div>
+          <p id="feedback-memoria-json" class="feedback-memoria-json mini-card-oculto" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Canvas onde as flores, vaga-lumes e estrelas são desenhados -->
+      <canvas id="canvas-jardim" class="canvas-jardim"></canvas>
+      
+      <!-- Mini Card Modal para Bilhetes das Flores-Carta -->
+      <div id="modal-bilhete" class="modal-bilhete mini-card-oculto" role="dialog" aria-modal="true" aria-labelledby="texto-bilhete">
+        <div class="modal-bilhete-conteudo">
+          <div class="cabecalho-bilhete">
+            <img id="img-selo-autor" class="selo-autor-carta" src="assets/img/icone-feliz.gif" alt="" width="40" height="40" onerror="this.src='assets/img/icone-neutro.gif'">
+            <span id="indicador-carta" class="indicador-carta">Carta</span>
+          </div>
+          <p id="texto-bilhete" class="texto-bilhete"></p>
+          <p class="assinatura-carta">— com carinho, André</p>
+          <button id="btn-fechar-bilhete" class="btn btn-primario" type="button">Fechar</button>
+        </div>
+      </div>
+
+      <!-- Modal Colecionável: Todas as Cartas Coletadas -->
+      <div id="modal-carta-completa" class="modal-bilhete mini-card-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-carta-completa">
+        <div class="modal-bilhete-conteudo modal-carta-completa-conteudo">
+          <span class="icone-carta-mini" aria-hidden="true">💌</span>
+          <h3 id="titulo-carta-completa" class="titulo-ajuda">Cartas colhidas no jardim</h3>
+          <p id="status-cartas-coletadas" class="indicador-carta"></p>
+          <ul id="lista-cartas-coletadas" class="lista-cartas-coletadas"></ul>
+          <button id="btn-fechar-carta-completa" class="btn btn-primario" type="button">Voltar ao jardim</button>
+        </div>
+      </div>
+
+      <!-- Modal Carta Final de Recordação (Memory Edition — configurável em js/legendas.js) -->
+      <div id="modal-carta-recordacao" class="modal-bilhete mini-card-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-carta-recordacao">
+        <div class="modal-bilhete-conteudo modal-recordacao-conteudo">
+          <div class="cabecalho-bilhete">
+            <img class="selo-autor-carta" src="assets/img/icone-feliz.gif" alt="" width="40" height="40">
+            <span class="indicador-carta">Memory Edition</span>
+          </div>
+          <h3 id="titulo-carta-recordacao" class="titulo-recordacao">Carta de Recordação</h3>
+          <p id="subtitulo-carta-recordacao" class="subtitulo-recordacao"></p>
+          <div id="corpo-carta-recordacao" class="corpo-recordacao"></div>
+          <p id="resumo-descobertas-recordacao" class="resumo-descobertas-recordacao"></p>
+          <p id="assinatura-carta-recordacao" class="assinatura-carta"></p>
+          <button id="btn-fechar-carta-recordacao" class="btn btn-primario" type="button">Guardar recordação</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Centralizado de Acesso Negado / Reinício da Guia (NÍTIDO, Alto Contraste, Sem Borrão) -->
+    <div id="painel-reinicio-fake" class="painel-reinicio-fake mini-card-oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-alerta-reinicio">
+      <div class="painel-reinicio-conteudo">
+        <span class="icone-alerta-reinicio" aria-hidden="true">⚠️</span>
+        <h3 id="titulo-alerta-reinicio" class="titulo-alerta-reinicio">ACESSO NEGADO</h3>
+        <p id="texto-alerta-reinicio" class="texto-alerta-reinicio">Acesso negado, reiniciando a guia</p>
+        <div class="barra-reinicio-track">
+          <div id="barra-reinicio-progresso" class="barra-reinicio-progresso"></div>
+        </div>
+        <p id="contador-reinicio" class="contador-reinicio">Reiniciando em 5 segundos...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/config.local.js"></script>
+  <script src="js/legendas.js"></script>
+  <script src="js/app.js?v=b06.2-unicode-rc"></script>
+</body>
+</html>
